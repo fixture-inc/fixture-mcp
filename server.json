@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.fixture/crm",
   "title": "Fixture CRM",
-  "description": "Fixture CRM: search and update accounts, contacts, deals, leads, tasks, pipelines, and meetings.",
-  "version": "1.0.1",
+  "description": "AI-native CRM: find new customers, read their history, and update deals, contacts, leads, and tasks.",
+  "version": "1.0.2",
   "websiteUrl": "https://www.fixture.ai/docs/guides/agents/fixture-mcp",
   "repository": {
     "url": "https://github.com/fixture-inc/fixture-mcp",
