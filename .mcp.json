@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fixture": {
+      "type": "http",
+      "url": "https://api.fixture.app/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "identifier": "fixture-crm",
+  "name": "Fixture CRM",
+  "version": "1.0.1",
+  "description": "Remote MCP server for Fixture CRM: find new customers, read each customer's full history, and update accounts, contacts, deals, leads, and tasks.",
+  "author": "Fixture",
+  "authorUrl": "https://www.fixture.ai",
+  "homepage": "https://github.com/fixture-inc/fixture-mcp",
+  "icon": "https://www.fixture.ai/favicon.png",
+  "category": "productivity",
+  "cloudEndpoint": "https://api.fixture.app/api/mcp",
+  "tags": [
+    "ai-crm",
+    "agentic-crm",
+    "gtm",
+    "sales",
+    "startup-crm",
+    "mcp",
+    "founder-led-sales",
+    "prospecting",
+    "lead-generation",
+    "meeting-prep"
+  ]
+}
