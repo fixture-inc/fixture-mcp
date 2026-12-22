@@ -22,5 +22,5 @@ The README is what GitHub Copilot, LobeHub, the ClaudeAI Directory, and other MC
 ## Files
 
 - `server.json` is the entry published to the Official MCP Registry as `ai.fixture/crm`. Raise `version` for every republish; the registry refuses a version it already has. Keep `repository.url` pointing at this repository.
-- `lhm.plugin.json` is the LobeHub Marketplace manifest. Keep its `identifier` as `fixture-crm`.
+- `lhm.plugin.json` is the LobeHub Marketplace manifest. Keep its `identifier` as `fixture-crm`. LobeHub can't list tools behind OAuth, so its `tools` array must match the README's tool table; listings without tools get grade F.
 - `.mcp.json` is the generic client configuration. Keep the endpoint in every file and README snippet identical.

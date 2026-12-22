@@ -1,7 +1,7 @@
 {
   "identifier": "fixture-crm",
   "name": "Fixture CRM",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Remote MCP server for Fixture CRM: find new customers, read each customer's full history, and update accounts, contacts, deals, leads, and tasks.",
   "author": "Fixture",
   "authorUrl": "https://www.fixture.ai",
@@ -20,5 +20,659 @@
     "prospecting",
     "lead-generation",
     "meeting-prep"
+  ],
+  "tools": [
+    {
+      "name": "fixture_search",
+      "title": "Search",
+      "description": "Searches Accounts, Contacts, Deals, and Leads with one query.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Name, company, or keyword to search for."
+          },
+          "limit_per_type": {
+            "type": "integer",
+            "description": "Maximum results per record type."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_accounts",
+      "title": "Read Accounts",
+      "description": "Lists, searches, or reads Accounts, including Account memory evidence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_contacts",
+      "title": "Read Contacts",
+      "description": "Lists, searches, or reads Contacts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_deals",
+      "title": "Read Deals",
+      "description": "Lists, searches, or reads Deals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_leads",
+      "title": "Read Leads",
+      "description": "Lists, searches, or reads Leads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_tasks",
+      "title": "Read Tasks",
+      "description": "Lists or reads Tasks, summarizes overdue and upcoming Tasks, and lists Task Statuses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_meetings",
+      "title": "Read Meetings",
+      "description": "Lists, searches, or reads Meetings, and lists upcoming Meetings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_pipelines",
+      "title": "Read Pipelines",
+      "description": "Lists Pipelines and returns a Deal snapshot with Stage totals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_artifacts",
+      "title": "Read Artifacts",
+      "description": "Lists, searches, or reads Artifacts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_lead_lists",
+      "title": "Read Lead Lists",
+      "description": "Lists Lead Lists or reads the Leads in one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_read_customer_agents",
+      "title": "Read Customer Agents",
+      "description": "Lists or reads Customer Agents, when available.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_describe_crm_schema",
+      "title": "Describe CRM Schema",
+      "description": "Describes record types and custom field definitions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Record type to describe, such as account or deal."
+          },
+          "include_archived_custom_fields": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_query_companies",
+      "title": "Query Companies",
+      "description": "Finds companies by industry, headcount, domain, and other fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object"
+            },
+            "description": "One to eight filters, each with field, operator, and values. Filters join with AND."
+          },
+          "fields": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields to return."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum rows to return."
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "fixture_query_people",
+      "title": "Query People",
+      "description": "Finds business contacts by job title, seniority, company, and other fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object"
+            },
+            "description": "One to eight filters, each with field, operator, and values. Filters join with AND."
+          },
+          "fields": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields to return."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum rows to return."
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "fixture_manage_accounts",
+      "title": "Manage Accounts",
+      "description": "Creates or updates Accounts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            },
+            "description": "Items, each with an explicit action."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_contacts",
+      "title": "Manage Contacts",
+      "description": "Creates or updates Contacts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            },
+            "description": "Items, each with an explicit action."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_deals",
+      "title": "Manage Deals",
+      "description": "Creates or updates Deals and replaces a Deal's Contacts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            },
+            "description": "Items, each with an explicit action."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_leads",
+      "title": "Manage Leads",
+      "description": "Creates, updates, or converts Leads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            },
+            "description": "Items, each with an explicit action."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_notes",
+      "title": "Manage Notes",
+      "description": "Adds or edits your Notes on a record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_tasks",
+      "title": "Manage Tasks",
+      "description": "Creates, assigns, completes, reopens, or reschedules Tasks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_pipelines",
+      "title": "Manage Pipelines",
+      "description": "Creates or updates Pipelines.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            },
+            "description": "Items, each with an explicit action."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_pipeline_stages",
+      "title": "Manage Pipeline Stages",
+      "description": "Creates, updates, or reorders Stages in a Pipeline.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            },
+            "description": "Items, each with an explicit action."
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Pipeline that owns the Stages."
+          }
+        },
+        "required": [
+          "items",
+          "pipeline_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_lead_lists",
+      "title": "Manage Lead Lists",
+      "description": "Creates, renames, archives, or restores Lead Lists and changes their Leads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_manage_custom_fields",
+      "title": "Manage Custom Fields",
+      "description": "Creates, updates, archives, or restores custom field definitions (Owners only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_kind": {
+            "type": "string",
+            "enum": [
+              "account",
+              "contact",
+              "deal",
+              "lead"
+            ]
+          },
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "record_kind",
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "fixture_delete_record",
+      "title": "Delete Record",
+      "description": "Permanently deletes one record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "description": "Request with an explicit action and its fields."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    }
   ]
 }
